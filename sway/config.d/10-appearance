@@ -1,0 +1,20 @@
+font pango:JetBrainsMono Nerd Font 10
+
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+smart_borders off
+smart_gaps off
+
+# مسافة موحّدة 8px بين النوافذ وحوافها وبين الشريط
+gaps inner 8
+gaps outer 0
+
+#                         border     bg      text     indicator  child_border
+client.focused            $lavender  $base   $text    $lavender  $lavender
+client.focused_inactive   $surface0  $base   $subtext $surface0  $surface0
+client.unfocused          $surface0  $base   $overlay0 $surface0 $surface0
+client.urgent             $red       $base   $red     $red       $red
+
+output * bg /home/youssef/Pictures/wall.png fill
+# لما يبقى عندك خلفية: output * bg ~/Pictures/wall.jpg fill

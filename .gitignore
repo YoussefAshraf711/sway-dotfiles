@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/setup-sway-full.sh
+!/sway/
+!/waybar/
+!/fuzzel/
+!/mako/
+!/swaylock/
+!/foot/
+!/gtk-3.0/
+!/gtk-4.0/
+gtk-3.0/bookmarks
+!/README.md
+!/screenshots/
+!/check-setup.sh

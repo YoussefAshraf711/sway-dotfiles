@@ -1,0 +1,13 @@
+exec mako
+exec nm-applet --indicator
+exec wl-paste --watch cliphist store
+exec ~/.config/sway/scripts/battery-watch.sh
+exec gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+
+# القفل والإطفاء التلقائي (يحترم وضع Caffeine)
+exec_always ~/.config/sway/scripts/idle-start.sh
+
+bindswitch --reload --locked lid:on exec ~/.config/sway/scripts/lock.sh
+
+# Waybar: سكريبت بيقتل أي نسخة قديمة قبل التشغيل (يمنع تكرار البار)
+exec_always ~/.config/waybar/launch.sh

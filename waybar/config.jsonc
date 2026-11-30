@@ -1,0 +1,134 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 8,
+    "margin-left": 5,
+    "margin-right": 5,
+    "spacing": 0,
+
+    "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["custom/record", "custom/nightlight", "custom/dnd", "custom/caffeine", "custom/lang", "cpu", "temperature", "backlight", "pulseaudio", "network", "battery", "tray"],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "persistent-workspaces": { "*": [1, 2, 3, 4] },
+        "format": "{icon}",
+        "format-icons": {
+            "1": "\uf0ac",
+            "2": "\uf120",
+            "3": "\uf07b",
+            "4": "\uf075",
+            "default": "\uf111"
+        }
+    },
+
+    "sway/window": {
+        "max-length": 40,
+        "format": "{title}"
+    },
+
+    "custom/lang": {
+        "exec": "swaymsg -t get_inputs | grep -m1 xkb_active_layout_name | grep -q Arabic && echo ara || echo us",
+        "interval": "once",
+        "signal": 8,
+        "format": "\uf11c  {}",
+        "tooltip": false
+    },
+
+    "custom/caffeine": {
+        "exec": "~/.config/sway/scripts/caffeine.sh status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "format": "{icon}",
+        "format-icons": { "on": "\uf0f4", "off": "" },
+        "on-click": "~/.config/sway/scripts/caffeine.sh toggle"
+    },
+
+    "custom/nightlight": {
+        "exec": "~/.config/sway/scripts/nightlight.sh status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 11,
+        "format": "{icon}",
+        "format-icons": { "on": "\uf186", "off": "" },
+        "on-click": "~/.config/sway/scripts/nightlight.sh toggle"
+    },
+
+    "custom/record": {
+        "exec": "~/.config/sway/scripts/record.sh status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 12,
+        "format": "{icon}",
+        "format-icons": { "on": "\uf111 REC", "off": "" },
+        "on-click": "~/.config/sway/scripts/record.sh toggle"
+    },
+
+    "custom/dnd": {
+        "exec": "~/.config/sway/scripts/dnd.sh status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 10,
+        "format": "{icon}",
+        "format-icons": { "on": "\uf1f6", "off": "" },
+        "on-click": "~/.config/sway/scripts/dnd.sh toggle"
+    },
+
+    "clock": {
+        "format": "\uf017  {:%H:%M}",
+        "format-alt": "\uf073  {:%A، %d %B %Y}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "\uf2db  {usage}%"
+    },
+
+    "temperature": {
+        "thermal-zone": 9,
+        "interval": 5,
+        "critical-threshold": 80,
+        "format": "\uf2c9  {temperatureC}°C"
+    },
+
+    "backlight": {
+        "format": "\uf185  {percent}%",
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "\uf026  كتم",
+        "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "flatpak run org.pulseaudio.pavucontrol",
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "\uf1eb  {signalStrength}%",
+        "format-ethernet": "\uf0ac  متصل",
+        "format-disconnected": "\uf071  لا اتصال",
+        "tooltip-format-wifi": "{essid} - {ipaddr}"
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": { "warning": 25, "critical": 12 },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "\uf0e7  {capacity}%",
+        "format-plugged": "\uf1e6  {capacity}%",
+        "tooltip-format": "{timeTo} - {power}W",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+
+    "tray": { "icon-size": 16, "spacing": 8 }
+}

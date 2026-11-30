@@ -1,0 +1,20 @@
+focus_follows_mouse no
+popup_during_fullscreen smart
+focus_on_window_activation smart
+
+# منع القفل/الإطفاء أثناء مشاهدة فيديو بملء الشاشة
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
+
+# نوافذ الحوار تفتح عائمة وفي النص
+for_window [app_id="xdg-desktop-portal-gtk"] floating enable
+for_window [title="^(Properties|File Operation Progress|Confirm|Preferences|Open File|Save File).*"] floating enable
+for_window [app_id="thunar" title="^File Operation Progress"] resize set 500 160
+
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 800 500
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+for_window [title="Picture-in-Picture"] floating enable, sticky enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="dialog"] floating enable

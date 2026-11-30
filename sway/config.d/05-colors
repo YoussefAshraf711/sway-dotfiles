@@ -1,0 +1,13 @@
+# Catppuccin Mocha
+set $base     #1e1e2e
+set $mantle   #181825
+set $surface0 #313244
+set $surface1 #45475a
+set $overlay0 #6c7086
+set $text     #cdd6f4
+set $subtext  #a6adc8
+set $lavender #b4befe
+set $blue     #89b4fa
+set $green    #a6e3a1
+set $yellow   #f9e2af
+set $red      #f38ba8

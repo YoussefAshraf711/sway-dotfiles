@@ -1,0 +1,51 @@
+APPS
+Mod+Return          Terminal (foot)
+Mod+d               App launcher
+Mod+v               Clipboard history
+Mod+`               Dropdown terminal
+Mod+Escape          Power menu
+Mod+Ctrl+L          Lock screen
+Mod+F1              This help
+WINDOWS
+Mod+Shift+Q         Close window
+Mod+f               Fullscreen
+Mod+Shift+Space     Toggle floating
+Mod+h/j/k/l         Focus left/down/up/right
+Mod+Shift+h/j/k/l   Move window
+Mod+r               Resize mode (h/j/k/l, Esc)
+Mod+Ctrl+h / v      Split horizontal / vertical
+Mod+Ctrl+s / w / e  Layout stacking / tabbed / split
+Mod+a               Focus parent
+Mod+Shift+`         Send to scratchpad
+Mod+Mouse drag      Left: move, Right: resize
+WORKSPACES
+Mod+1..9            Go to workspace
+Mod+Shift+1..9      Move window to workspace
+Mod+Tab             Previous workspace
+Mod+Left/Right      Prev / next workspace
+Mod+Shift+Left/Right Move window + follow
+3-finger swipe      Prev / next workspace
+LAUNCH
+Mod+b               Browser: focus if open, else launch
+Mod+e               Files: focus if open, else launch
+Mod+g               Jump to any open window
+Mod+Shift+m         Volume mixer
+CAPTURE
+Mod+Shift+r         Record area (toggle)
+Mod+Ctrl+r          Record area + audio (toggle)
+Mod+Shift+f         Night light on/off
+SYSTEM
+Mod+Shift+i         Caffeine (no auto-lock)
+Mod+Shift+n         Do not disturb
+Mod+Space           Switch language (us/ara)
+Mod+Shift+C         Reload config
+Mod+Shift+E         Exit Sway
+Mod+Shift+B         Toggle bar
+Mod+= / Mod+-       Gaps bigger / smaller
+Mod+Shift+=         Reset gaps
+Mod+Shift+A         Audio output switcher
+SCREENSHOTS
+Print               Area to clipboard
+Shift+Print         Area to file
+Mod+Print           Full screen to file
+Mod+Shift+Print    Area then edit (swappy)

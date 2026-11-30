@@ -1,0 +1,73 @@
+# --- الماوس: Mod+سحب بالزر الأيسر = تحريك، بالأيمن = تحجيم ---
+floating_modifier $mod normal
+
+# --- تنقل أسرع ---
+workspace_auto_back_and_forth yes
+bindsym --to-code $mod+Tab workspace back_and_forth
+bindsym --to-code $mod+Left workspace prev
+bindsym --to-code $mod+Right workspace next
+bindsym --to-code $mod+Shift+Left move container to workspace prev, workspace prev
+bindsym --to-code $mod+Shift+Right move container to workspace next, workspace next
+
+# --- إيماءات التاتش باد: 3 أصابع يمين/يسار للتنقل بين الووركسبيسز ---
+bindgesture swipe:3:right workspace prev
+bindgesture swipe:3:left workspace next
+
+# --- تقسيم وlayout (Mod+Ctrl عشان نفضّي الحروف للتطبيقات) ---
+bindsym --to-code $mod+Ctrl+h splith
+bindsym --to-code $mod+Ctrl+v splitv
+bindsym --to-code $mod+Ctrl+s layout stacking
+bindsym --to-code $mod+Ctrl+w layout tabbed
+bindsym --to-code $mod+Ctrl+e layout toggle split
+bindsym --to-code $mod+a focus parent
+
+# --- وضع التحجيم (Mod+r ثم h/j/k/l ثم Esc) ---
+mode "resize" {
+    bindsym --to-code h resize shrink width 40px
+    bindsym --to-code l resize grow width 40px
+    bindsym --to-code k resize shrink height 40px
+    bindsym --to-code j resize grow height 40px
+    bindsym --to-code Left resize shrink width 40px
+    bindsym --to-code Right resize grow width 40px
+    bindsym --to-code Up resize shrink height 40px
+    bindsym --to-code Down resize grow height 40px
+    bindsym --to-code Return mode "default"
+    bindsym --to-code Escape mode "default"
+}
+bindsym --to-code $mod+r mode "resize"
+
+# --- الفراغات (gaps) ---
+bindsym --to-code $mod+equal gaps inner current plus 4
+bindsym --to-code $mod+minus gaps inner current minus 4
+bindsym --to-code $mod+Shift+equal gaps inner current set 6
+
+# --- إخفاء/إظهار Waybar ---
+bindsym --to-code $mod+Shift+b exec pkill -SIGUSR1 waybar
+
+# --- تشغيل التطبيقات ---
+bindsym --to-code $mod+b exec ~/.config/sway/scripts/focus-or-launch.sh zen ~/.local/opt/zen/zen
+bindsym --to-code $mod+e exec ~/.config/sway/scripts/focus-or-launch.sh thunar thunar
+bindsym --to-code $mod+Shift+m exec flatpak run org.pulseaudio.pavucontrol
+
+# --- القفز لأي نافذة مفتوحة بالاسم ---
+bindsym --to-code $mod+g exec ~/.config/sway/scripts/windows.sh
+
+# --- فلتر الضوء الأزرق وتسجيل الشاشة ---
+bindsym --to-code $mod+Shift+f exec ~/.config/sway/scripts/nightlight.sh toggle
+bindsym --to-code $mod+Shift+r exec ~/.config/sway/scripts/record.sh toggle
+bindsym --to-code $mod+Ctrl+r exec ~/.config/sway/scripts/record.sh toggle-audio
+
+# --- Caffeine (منع القفل والإطفاء التلقائي) و Do-Not-Disturb ---
+bindsym --to-code $mod+Shift+i exec ~/.config/sway/scripts/caffeine.sh toggle
+bindsym --to-code $mod+Shift+n exec ~/.config/sway/scripts/dnd.sh toggle
+
+# --- تيرمنال منسدل (Scratchpad): Mod+` يظهره ويخفيه ---
+for_window [app_id="scratchterm"] floating enable, resize set 1000 600, move position center, move scratchpad
+exec foot -a scratchterm
+bindsym --to-code $mod+grave scratchpad show
+bindsym --to-code $mod+Shift+grave move scratchpad
+
+# --- تخصيص تطبيقات لووركسبيسز (فعّلها بعد ما تعرف app_id) ---
+# لمعرفة app_id:  swaymsg -t get_tree | grep app_id
+assign [app_id="zen"] workspace number 1
+# assign [app_id="org.telegram.desktop"] workspace number 4
